@@ -15,34 +15,34 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check if Android Gradle project exists
-        id: check_gradle
+      - name: Check if Android project exists
+        id: check_project
         run: |
-          if [ -f "./gradlew" ]; then
+          if [ -f "./settings.gradle.kts" ]; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "Android Gradle project not scaffolded yet; skipping APK build."
           fi
 
       - name: Set up JDK 17
-        if: steps.check_gradle.outputs.exists == 'true'
+        if: steps.check_project.outputs.exists == 'true'
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-          cache: 'gradle'
 
-      - name: Grant execute permission for gradlew
-        if: steps.check_gradle.outputs.exists == 'true'
-        run: chmod +x ./gradlew
+      - name: Setup Gradle
+        if: steps.check_project.outputs.exists == 'true'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Build Debug APK
-        if: steps.check_gradle.outputs.exists == 'true'
-        run: ./gradlew assembleDebug --no-daemon
+        if: steps.check_project.outputs.exists == 'true'
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload Debug APK Artifact
-        if: steps.check_gradle.outputs.exists == 'true'
+        if: steps.check_project.outputs.exists == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: AnyWallet-debug-apk

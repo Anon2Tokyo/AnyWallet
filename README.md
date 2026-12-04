@@ -12,12 +12,13 @@
 ## 项目文档
 
 - [技术栈与 UI 规范 (docs/TECH_STACK.md)](docs/TECH_STACK.md)
+- [v1 开发计划 (docs/PLAN.md)](docs/PLAN.md)
 - [云端打包流水线 (.github/workflows/build-apk.yml)](.github/workflows/build-apk.yml)
 
 ## 当前状态
 
 - [x] 初始化仓库与技术文档
 - [x] 配置 GitHub Actions 云端 APK 构建流水线
-- [ ] 功能需求讨论与设计定稿（Grill-Me）
-- [ ] 落地开发计划 (`docs/PLAN.md`)
-- [ ] 工程搭建与功能开发
+- [x] 功能需求讨论与设计定稿（Grill-Me）
+- [x] 落地开发计划 (`docs/PLAN.md`)
+- [x] 工程搭建与功能开发
