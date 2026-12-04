@@ -1,0 +1,50 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check if Android Gradle project exists
+        id: check_gradle
+        run: |
+          if [ -f "./gradlew" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Android Gradle project not scaffolded yet; skipping APK build."
+          fi
+
+      - name: Set up JDK 17
+        if: steps.check_gradle.outputs.exists == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Grant execute permission for gradlew
+        if: steps.check_gradle.outputs.exists == 'true'
+        run: chmod +x ./gradlew
+
+      - name: Build Debug APK
+        if: steps.check_gradle.outputs.exists == 'true'
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload Debug APK Artifact
+        if: steps.check_gradle.outputs.exists == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnyWallet-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

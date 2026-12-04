@@ -1,0 +1,23 @@
+# Gradle & Android
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.ap_
+*.aab
+
+# Kotlin
+*.class
+*.log
+
+# Keystore / Secrets
+*.jks
+*.keystore
+keystore.properties
+google-services.json
