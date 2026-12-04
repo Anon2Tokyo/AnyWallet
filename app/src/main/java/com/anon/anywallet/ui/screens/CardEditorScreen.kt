@@ -86,8 +86,8 @@ fun CardEditorScreen(
     var textColor by remember { mutableStateOf(existingCard?.textColor ?: CardTextColor.LIGHT) }
     var enableTiltAndGloss by remember { mutableStateOf(existingCard?.enableTiltAndGloss ?: true) }
     var targetLabel by remember { mutableStateOf(existingCard?.targetLabel ?: "Google Wallet") }
-    var targetPackageName by remember { mutableStateOf(existingCard?.targetPackageName ?: "com.google.android.apps.walletnfcrel") }
-    var targetUri by remember { mutableStateOf(existingCard?.targetUri) }
+    var targetPackageName by remember { mutableStateOf<String?>(existingCard?.targetPackageName ?: "com.google.android.apps.walletnfcrel") }
+    var targetUri by remember { mutableStateOf<String?>(existingCard?.targetUri) }
 
     var showAppPicker by remember { mutableStateOf(false) }
     var showDeleteConfirm by remember { mutableStateOf(false) }
